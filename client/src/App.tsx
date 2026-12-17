@@ -50,6 +50,7 @@ const LogsPage = lazy(() => import('@/pages/LogsPage'))
 const PremiumPage = lazy(() => import('@/pages/PremiumPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 const AgentsPage = lazy(() => import('@/pages/AgentsPage'))
+const BlogPage = lazy(() => import('@/pages/BlogPage'))
 
 // Every failed mutation surfaces as an error toast, so no action fails
 // silently. A page that already shows the failure inline can opt out with
@@ -501,7 +502,8 @@ function App() {
                   <PageBoundary>
                     <Suspense fallback={<RouteFallback />}>
                     <Routes>
-                      <Route path="/" element={<Navigate to="/models/chat" replace />} />
+                      <Route path="/" element={<Navigate to="/blog" replace />} />
+                      <Route path="/blog" element={<BlogPage />} />
                       <Route path="/models" element={<Navigate to="/models/chat" replace />} />
                       <Route path="/models/chat" element={<FallbackPage />} />
                       <Route path="/models/chat/:id" element={<ModelDetailPage />} />
